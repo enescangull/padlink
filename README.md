@@ -14,7 +14,7 @@ padlink/
 
 ## Download
 
-Prebuilt Mac app: **[Latest release](https://github.com/enescangull/padlink/releases/latest)** → `PadLink-macOS.zip` (universal, macOS 26+). It is not notarized; after moving it to `/Applications` run `xattr -dr com.apple.quarantine /Applications/PadLink.app` (or right-click → Open). The iPhone app has to be built from source (see below).
+Prebuilt Mac app: **[Latest release](https://github.com/enescangull/padlink/releases/latest)** → `PadLink-macOS.zip` (universal, macOS 26+). Signed and notarized — unzip, move to `/Applications`, open. The iPhone app has to be built from source (see below).
 
 ## Requirements
 

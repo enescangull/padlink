@@ -12,7 +12,7 @@ padlink/
 
 ## İndir
 
-Hazır Mac uygulaması: **[Son sürüm](https://github.com/enescangull/padlink/releases/latest)** → `PadLink-macOS.zip` (universal, macOS 26+). Notarize edilmediği için `/Applications`'a taşıdıktan sonra `xattr -dr com.apple.quarantine /Applications/PadLink.app` çalıştırın (ya da sağ tık → Aç). iPhone uygulaması kaynaktan derlenmelidir (aşağıya bakın).
+Hazır Mac uygulaması: **[Son sürüm](https://github.com/enescangull/padlink/releases/latest)** → `PadLink-macOS.zip` (universal, macOS 26+). İmzalı ve notarize edilmiştir — zip'i açıp `/Applications`'a taşıyın ve çalıştırın. iPhone uygulaması kaynaktan derlenmelidir (aşağıya bakın).
 
 ## Gereksinimler
 
