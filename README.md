@@ -12,6 +12,10 @@ padlink/
   mac/      Swift + SwiftUI menu bar app (macOS 26+)
 ```
 
+## Download
+
+Prebuilt Mac app: **[Latest release](https://github.com/enescangull/padlink/releases/latest)** → `PadLink-macOS.zip` (universal, macOS 26+). It is not notarized; after moving it to `/Applications` run `xattr -dr com.apple.quarantine /Applications/PadLink.app` (or right-click → Open). The iPhone app has to be built from source (see below).
+
 ## Requirements
 
 - Apple Silicon Mac, macOS 26+, recent Xcode
