@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../gestures/trackpad_gestures.dart';
 import '../l10n/app_localizations.dart';
 import '../services/connection_service.dart';
+import 'pad_orientation_labels.dart';
 
 /// Dokunmatik yüzey: ham pointer olaylarını [TrackpadGestures]'a aktarır ve
 /// parmakların altında hafif bir iz çizer (gözünüz Mac ekranındayken bile
@@ -17,6 +18,7 @@ class TrackpadSurface extends StatefulWidget {
     required this.gestures,
     required this.connection,
     required this.dragging,
+    required this.orientation,
     required this.onConnect,
   });
 
@@ -25,6 +27,9 @@ class TrackpadSurface extends StatefulWidget {
 
   /// true iken sürükle-bırak modundayız (Mac'te sol tuş basılı).
   final ValueListenable<bool> dragging;
+
+  /// Yatay tutuşta yüzeyde "yukarı" kenarı gösteren ok çizilir.
+  final PadOrientation orientation;
   final VoidCallback onConnect;
 
   @override
@@ -97,11 +102,40 @@ class _TrackpadSurfaceState extends State<TrackpadSurface> {
                 painter: _TouchPainter(_touches, widget.dragging, scheme.primary),
               ),
             ),
+            _upMarker(scheme),
             ListenableBuilder(
               listenable: widget.connection,
               builder: (context, _) => _overlay(context),
             ),
           ]),
+        ),
+      ),
+    );
+  }
+
+  /// Mac ekranının üstüne denk gelen kenarda soluk bir ok. Dikeyde yön belli
+  /// olduğundan gizlenir; yön değişince yeni kenara kayarak döner.
+  Widget _upMarker(ColorScheme scheme) {
+    const duration = Duration(milliseconds: 300);
+    final o = widget.orientation;
+    return IgnorePointer(
+      child: AnimatedOpacity(
+        opacity: o == PadOrientation.portrait ? 0 : 1,
+        duration: duration,
+        child: AnimatedAlign(
+          alignment: padUpEdge(o),
+          duration: duration,
+          curve: Curves.easeOutCubic,
+          child: Padding(
+            padding: const EdgeInsets.all(6),
+            child: AnimatedRotation(
+              turns: padUpTurns(o),
+              duration: duration,
+              curve: Curves.easeOutCubic,
+              child: Icon(Icons.keyboard_arrow_up_rounded,
+                  size: 28, color: scheme.onSurfaceVariant.withValues(alpha: 0.5)),
+            ),
+          ),
         ),
       ),
     );

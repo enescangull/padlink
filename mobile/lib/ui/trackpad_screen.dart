@@ -176,11 +176,15 @@ class _TrackpadScreenState extends State<TrackpadScreen> {
           Expanded(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-              child: TrackpadSurface(
-                gestures: _gestures,
-                connection: widget.connection,
-                dragging: _dragging,
-                onConnect: _openConnectSheet,
+              child: ListenableBuilder(
+                listenable: widget.settings,
+                builder: (context, _) => TrackpadSurface(
+                  gestures: _gestures,
+                  connection: widget.connection,
+                  dragging: _dragging,
+                  orientation: widget.settings.padOrientation,
+                  onConnect: _openConnectSheet,
+                ),
               ),
             ),
           ),
