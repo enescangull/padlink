@@ -14,7 +14,15 @@ padlink/
 
 ## Download
 
-Prebuilt Mac app: **[Latest release](https://github.com/enescangull/padlink/releases/latest)** → `PadLink-macOS.zip` (universal, macOS 26+). Signed and notarized — unzip, move to `/Applications`, open. The iPhone app has to be built from source (see below).
+With Homebrew:
+
+```sh
+brew tap enescangull/tap
+brew trust enescangull/tap
+brew install --cask padlink
+```
+
+Or manually: **[Latest release](https://github.com/enescangull/padlink/releases/latest)** → `PadLink-macOS.zip` (universal, macOS 26+). Signed and notarized — unzip, move to `/Applications`, open. The iPhone app has to be built from source (see below).
 
 ## Requirements
 

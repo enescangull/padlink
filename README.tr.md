@@ -12,7 +12,15 @@ padlink/
 
 ## İndir
 
-Hazır Mac uygulaması: **[Son sürüm](https://github.com/enescangull/padlink/releases/latest)** → `PadLink-macOS.zip` (universal, macOS 26+). İmzalı ve notarize edilmiştir — zip'i açıp `/Applications`'a taşıyın ve çalıştırın. iPhone uygulaması kaynaktan derlenmelidir (aşağıya bakın).
+Homebrew ile:
+
+```sh
+brew tap enescangull/tap
+brew trust enescangull/tap
+brew install --cask padlink
+```
+
+Ya da elle: **[Son sürüm](https://github.com/enescangull/padlink/releases/latest)** → `PadLink-macOS.zip` (universal, macOS 26+). İmzalı ve notarize edilmiştir — zip'i açıp `/Applications`'a taşıyın ve çalıştırın. iPhone uygulaması kaynaktan derlenmelidir (aşağıya bakın).
 
 ## Gereksinimler
 
