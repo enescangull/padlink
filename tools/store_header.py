@@ -59,48 +59,31 @@ def main() -> None:
 
     img = background()
     d = ImageDraw.Draw(img)
-    title_f, tag_f = font(96, "Bold"), font(50, "Medium")
-    lines = title.split("\n")
-    text_w = round(max(max(d.textlength(l, font=title_f) for l in lines), d.textlength(tagline, font=tag_f)))
+    title = title.replace("\n", " ")
+    title_f, tag_f = font(104, "Bold"), font(52, "Medium")
+
+    # Üstte ortalı başlık; altta yan yatık telefon alanın büyük kısmını kaplar ve alt
+    # kenardan taşar. iPhone'da başlığın ~ortadaki 2/3'ü görünür; üst ortaya Dynamic
+    # Island, sol/sağ kenarlara geri/paylaş düğmeleri biner: metin onların arasında kalır.
+    ascent, descent = title_f.getmetrics()
+    y = round(H * 0.19)
+    d.text(((W - d.textlength(title, font=title_f)) / 2, y), title, font=title_f, fill=WHITE)
+    y += ascent + descent + 24
+    d.text(((W - d.textlength(tagline, font=tag_f)) / 2, y), tagline, font=tag_f, fill=LAVENDER)
+    text_bottom = y + sum(tag_f.getmetrics())
+
     # Telefon yan yatık (şarj girişi sağda): arayüz dikey kaldığından ekran görüntüsü
     # telefonla birlikte döner ve yön oku yukarıyı gösterir.
-    card = phone(shot, 1400).rotate(90, expand=True)
-    gap = 110
-
-    # Metin + telefon tek grup olarak ortalanır; iPhone'da başlığın ~ortadaki 2/3'ü
-    # görünür ve üst kısmına geri/paylaş düğmeleri biner, bu yüzden grup biraz aşağıda.
-    group_left = (W - (text_w + gap + card.width)) // 2
-    cy = round(H * 0.56)
-    left, top = group_left + text_w + gap, cy - card.height // 2
-    cx = left + card.width // 2
-    glow(img, [cx - 950, cy - 600, cx + 950, cy + 600], ACCENT, 70, 220)
-
-    # İkondaki motif: telefonun arkasında dokunuş halkası, solunda hareket izi.
-    trail = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    t = ImageDraw.Draw(trail)
-    rx, ry = left + card.width - 80, top - 40
-    t.ellipse([rx - 170, ry - 170, rx + 170, ry + 170], fill=LAVENDER + (30,), outline=LAVENDER + (110,), width=14)
-    by = top + card.height + 20
-    for x, y, r, a in [(left - 300, by + 120, 24, 60), (left - 190, by + 70, 32, 100), (left - 70, by + 20, 42, 150)]:
-        t.ellipse([x - r, y - r, x + r, y + r], fill=LAVENDER + (a,))
-    img.alpha_composite(trail)
+    card = phone(shot, 2400).rotate(90, expand=True)
+    left, top = (W - card.width) // 2, text_bottom + 90
+    glow(img, [left, top - 200, left + card.width, top + card.height], ACCENT, 60, 260)
 
     shadow = Image.new("RGBA", img.size, (0, 0, 0, 0))
     ImageDraw.Draw(shadow).rounded_rectangle([left, top + 30, left + card.width, top + card.height + 30],
                                              radius=round(min(card.size) * 0.12), fill=(0, 0, 0, 170))
     img.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(50)))
     img.alpha_composite(card, (left, top))
-
-    d = ImageDraw.Draw(img)
-    ascent, descent = title_f.getmetrics()
-    block = len(lines) * (ascent + descent) + 32 + sum(tag_f.getmetrics())
-    right = group_left + text_w  # metin sağa, telefona yaslı
-    y = cy - block // 2
-    for line in lines:
-        d.text((right - d.textlength(line, font=title_f), y), line, font=title_f, fill=WHITE)
-        y += ascent + descent
-    d.text((right - d.textlength(tagline, font=tag_f), y + 32), tagline, font=tag_f, fill=LAVENDER)
-    print(f"içerik x: {group_left}–{left + card.width} / {W}; iPhone'da görünen ≈ {W // 6}–{5 * W // 6}")
+    print(f"telefon x: {left}–{left + card.width}, y: {top}–{top + card.height} / {W}×{H}")
 
     img.convert("RGB").save(out)
     print(out)
