@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'l10n/app_localizations.dart';
 import 'services/connection_service.dart';
 import 'services/discovery_service.dart';
 import 'services/settings_service.dart';
@@ -43,6 +44,9 @@ class PadLinkApp extends StatelessWidget {
     return MaterialApp(
       title: 'PadLink',
       debugShowCheckedModeBanner: false,
+      // Cihaz dili desteklenmiyorsa ilk dil (İngilizce) kullanılır.
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: buildTheme(),
       home: TrackpadScreen(connection: connection, discovery: discovery, settings: settings),
     );

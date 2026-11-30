@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../l10n/app_localizations.dart';
 import '../services/connection_service.dart';
 import '../services/discovery_service.dart';
 import '../services/settings_service.dart';
@@ -47,7 +48,9 @@ class _ConnectSheetState extends State<ConnectSheet> {
   final _pin = TextEditingController();
   final _pinFocus = FocusNode();
   String? _macName;
-  String? _error;
+
+  /// Hata metni, çeviri nesnesinden üretilir (initState'te de atanabilsin diye).
+  String Function(AppLocalizations l)? _error;
   bool _busy = false;
 
   /// Yanıt zaman aşımına uğrayan deneme; Mac sonradan yanıt verirse kaydedilir.
@@ -66,7 +69,7 @@ class _ConnectSheetState extends State<ConnectSheet> {
     // Bir süre sonuç gelmezse izin ipucunu göstermek için yeniden çiz.
     _hintTimer = Timer(_hintDelay, () => mounted ? setState(() {}) : null);
     if (widget.connection.status == LinkStatus.wrongPin) {
-      _error = 'Mac PIN\'i reddetti. Menü çubuğundaki güncel PIN\'i girin.';
+      _error = (l) => l.errorPinRejected;
     }
     _autoSelect();
   }
@@ -113,11 +116,12 @@ class _ConnectSheetState extends State<ConnectSheet> {
     final host = _host.text.trim();
     final pin = _pin.text.trim();
     if (host.isEmpty) {
-      setState(() => _error = _manual ? 'Mac\'in IP adresini girin.' : 'Listeden bir Mac seçin.');
+      final manual = _manual;
+      setState(() => _error = (l) => manual ? l.errorEnterIp : l.errorPickMac);
       return;
     }
     if (pin.length != 4) {
-      setState(() => _error = 'PIN 4 haneli olmalı.');
+      setState(() => _error = (l) => l.errorPinLength);
       _pinFocus.requestFocus();
       return;
     }
@@ -140,16 +144,14 @@ class _ConnectSheetState extends State<ConnectSheet> {
           HapticFeedback.heavyImpact();
           _pin.clear();
           _pinFocus.requestFocus();
-          setState(() => _error =
-              'PIN yanlış. Mac menü çubuğundaki PIN\'i kontrol edin (5 hatalı denemede 1 dk beklemeniz gerekir).');
+          setState(() => _error = (l) => l.errorWrongPin);
         default:
           _pending = attempt;
-          setState(() => _error =
-              'Mac yanıt vermedi. Mac uygulaması açık mı, iki cihaz aynı Wi‑Fi\'de mi? Arka planda denemeye devam ediliyor.');
+          setState(() => _error = (l) => l.errorNoResponse);
       }
     } on Object {
       if (mounted) {
-        setState(() => _error = '"$host" adresine ulaşılamadı. Adresi kontrol edin.');
+        setState(() => _error = (l) => l.errorUnreachable(host));
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -160,6 +162,7 @@ class _ConnectSheetState extends State<ConnectSheet> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l = AppLocalizations.of(context);
     return SafeArea(
       top: false,
       child: SingleChildScrollView(
@@ -168,11 +171,11 @@ class _ConnectSheetState extends State<ConnectSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Mac\'e bağlan',
+            Text(l.connectTitle,
                 style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
             const SizedBox(height: 4),
             Text(
-              'PIN, Mac menü çubuğundaki PadLink simgesine tıklayınca görünür.',
+              l.connectSubtitle,
               style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
             ),
             const SizedBox(height: 20),
@@ -192,7 +195,7 @@ class _ConnectSheetState extends State<ConnectSheet> {
                         Icon(Icons.error_outline_rounded, size: 18, color: scheme.error),
                         const SizedBox(width: 8),
                         Expanded(
-                          child: Text(_error!,
+                          child: Text(_error!(l),
                               style: theme.textTheme.bodyMedium?.copyWith(color: scheme.error)),
                         ),
                       ]),
@@ -208,9 +211,9 @@ class _ConnectSheetState extends State<ConnectSheet> {
                         child: CircularProgressIndicator(strokeWidth: 2, color: scheme.onSurface),
                       ),
                       const SizedBox(width: 12),
-                      const Text('Bağlanıyor…'),
+                      Text(l.connecting),
                     ])
-                  : const Text('Bağlan'),
+                  : Text(l.connect),
             ),
           ],
         ),
@@ -221,6 +224,7 @@ class _ConnectSheetState extends State<ConnectSheet> {
   Widget _macList(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l = AppLocalizations.of(context);
     return ListenableBuilder(
       listenable: widget.discovery,
       builder: (context, _) {
@@ -244,13 +248,11 @@ class _ConnectSheetState extends State<ConnectSheet> {
               const SizedBox(width: 14),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(waitedLong ? 'Mac bulunamadı' : 'Yerel ağda aranıyor…',
+                  Text(waitedLong ? l.macNotFound : l.searchingLocalNetwork,
                       style: theme.textTheme.bodyLarge),
                   const SizedBox(height: 2),
                   Text(
-                    waitedLong
-                        ? 'iPhone ve Mac aynı Wi‑Fi\'de mi? iPhone Ayarlar → Gizlilik ve Güvenlik → Yerel Ağ → PadLink açık olmalı.'
-                        : 'Mac\'te PadLink uygulamasının açık olduğundan emin olun.',
+                    waitedLong ? l.macNotFoundHint : l.searchingHint,
                     style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
                   ),
                 ]),
@@ -298,7 +300,7 @@ class _ConnectSheetState extends State<ConnectSheet> {
             _macName = null;
             _error = null;
           }),
-          child: const Text('Listede yok mu? IP ile bağlan'),
+          child: Text(AppLocalizations.of(context).connectByIp),
         ),
       );
 
@@ -317,10 +319,10 @@ class _ConnectSheetState extends State<ConnectSheet> {
                 (_, value) => value.copyWith(text: value.text.replaceAll(',', '.'))),
             FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
           ],
-          decoration: const InputDecoration(
-            labelText: 'Mac IP adresi',
+          decoration: InputDecoration(
+            labelText: AppLocalizations.of(context).macIpLabel,
             hintText: '192.168.1.20',
-            helperText: 'Mac Terminal\'de: ipconfig getifaddr en0',
+            helperText: AppLocalizations.of(context).macIpHelper,
           ),
           onChanged: (_) => _macName = null,
           onSubmitted: (_) => _pinFocus.requestFocus(),

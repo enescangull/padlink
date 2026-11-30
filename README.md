@@ -4,7 +4,7 @@
 
 Use your iPhone as a wireless trackpad for your Mac.
 
-> The app UI is currently in Turkish; menu labels below are given in their original form with a translation.
+> Available in English and Turkish (follows your device language).
 
 ```
 padlink/
@@ -68,10 +68,10 @@ After that you can also use `flutter run` (with the device connected). For smoot
 
 ## 3. Granting permissions
 
-1. **Open the Mac app.** On first launch it asks for Accessibility permission → **System Settings → Privacy & Security → Accessibility** → enable *PadLink*. (The menu item "Erişilebilirlik iznini aç…" (open Accessibility settings) opens the same page; once granted the menu shows "verildi ✓".)
+1. **Open the Mac app.** On first launch it asks for Accessibility permission → **System Settings → Privacy & Security → Accessibility** → enable *PadLink*. (The "Open Accessibility settings…" menu item opens the same page; once granted the menu shows "granted ✓".)
 2. If macOS asks about finding devices on the local network, click **Allow**.
 3. **Open the iPhone app** → **Allow** the Local Network prompt (without it Bonjour discovery and UDP won't work; change it later in *Settings → Privacy → Local Network → PadLink*).
-4. On the iPhone, pick your Mac from the list (or type its IP), enter the **4‑digit PIN** shown in the Mac menu → **Bağlan** (connect).
+4. On the iPhone, pick your Mac from the list (or type its IP), enter the **4‑digit PIN** shown in the Mac menu → **Connect**.
 
 The connection is remembered and reconnects automatically. If the Mac's IP changes, the new address is found via Bonjour.
 
@@ -89,8 +89,8 @@ ditto build/Build/Products/Release/PadLink.app /Applications/PadLink.app && open
 cd ../mobile && flutter build ios --release && flutter install --release
 ```
 
-- Turn on **Girişte başlat** (launch at login) in the menu; PadLink starts with your Mac.
-- The PIN is stored and survives restarts; the iPhone reconnects with the saved PIN. **Yeni PIN oluştur** (generate new PIN) drops the existing pairing.
+- Turn on **Launch at login** in the menu; PadLink starts with your Mac.
+- The PIN is stored and survives restarts; the iPhone reconnects with the saved PIN. **Generate new PIN** drops the existing pairing.
 - To keep Accessibility permission across rebuilds, set `CODE_SIGN_IDENTITY: "Apple Development"` and `DEVELOPMENT_TEAM: <your team id>` in `mac/project.yml` and re-run `xcodegen`.
 - When the iOS developer profile expires (~1 year on a paid account, 7 days on a free one) the app won't open; repeat the iPhone step above.
 

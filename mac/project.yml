@@ -4,6 +4,7 @@ options:
   deploymentTarget:
     macOS: "26.0"
   createIntermediateGroups: true
+  developmentLanguage: en
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -22,7 +23,7 @@ targets:
         CFBundleVersion: "1"
         LSUIElement: true
         LSMinimumSystemVersion: "26.0"
-        NSLocalNetworkUsageDescription: "PadLink, iPhone'unuzun bu Mac'i bulup trackpad olarak bağlanabilmesi için yerel ağı kullanır."
+        NSLocalNetworkUsageDescription: "PadLink uses the local network so your iPhone can find this Mac and connect to it as a trackpad."
         NSBonjourServices:
           - _padlink._udp
     settings:

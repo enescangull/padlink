@@ -1,0 +1,90 @@
+{
+  "@@locale": "en",
+  "connectTitle": "Connect to Mac",
+  "connectSubtitle": "The PIN appears when you click the PadLink icon in the Mac menu bar.",
+  "errorPinRejected": "The Mac rejected the PIN. Enter the current PIN from the menu bar.",
+  "errorEnterIp": "Enter the Mac's IP address.",
+  "errorPickMac": "Pick a Mac from the list.",
+  "errorPinLength": "The PIN must be 4 digits.",
+  "errorWrongPin": "Wrong PIN. Check the PIN in the Mac menu bar (after 5 wrong attempts you have to wait 1 minute).",
+  "errorNoResponse": "The Mac didn't respond. Is the Mac app open, and are both devices on the same Wi‑Fi? Still trying in the background.",
+  "errorUnreachable": "Couldn't reach \"{host}\". Check the address.",
+  "@errorUnreachable": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "connecting": "Connecting…",
+  "connect": "Connect",
+  "macNotFound": "No Mac found",
+  "searchingLocalNetwork": "Searching the local network…",
+  "macNotFoundHint": "Are the iPhone and Mac on the same Wi‑Fi? On the iPhone, Settings → Privacy & Security → Local Network → PadLink must be on.",
+  "searchingHint": "Make sure the PadLink app is open on your Mac.",
+  "connectByIp": "Not listed? Connect by IP",
+  "macIpLabel": "Mac IP address",
+  "macIpHelper": "In Terminal on the Mac: ipconfig getifaddr en0",
+  "waitingForMac": "Waiting for the Mac to respond.",
+  "connectionLost": "Connection lost",
+  "connectionLostHint": "Make sure you're on the same Wi‑Fi and the Mac app is open. Retrying…",
+  "wrongPin": "Wrong PIN",
+  "wrongPinHint": "Enter the current PIN from the Mac menu bar.",
+  "connectToMac": "Connect to a Mac",
+  "connectToMacHint": "Open PadLink on your Mac, then pick it here.",
+  "usageHint": "Tap: click  ·  Two fingers: scroll, right-click",
+  "pickMac": "Choose Mac",
+  "enterPin": "Enter PIN",
+  "connectionSettings": "Connection settings",
+  "connected": "Connected",
+  "noMacSelected": "No Mac selected",
+  "statusSemantics": "Connection: {status}. Opens connection settings.",
+  "@statusSemantics": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "orientationPortrait": "Portrait",
+  "orientationPortRight": "Landscape · charging port on the right",
+  "orientationPortLeft": "Landscape · charging port on the left",
+  "padOrientationValue": "Pad orientation: {orientation}",
+  "@padOrientationValue": {
+    "placeholders": {
+      "orientation": {
+        "type": "String"
+      }
+    }
+  },
+  "keyboard": "Keyboard",
+  "hideKeyboard": "Hide keyboard",
+  "settings": "Settings",
+  "settingsCursor": "Cursor",
+  "settingsSensitivity": "Sensitivity",
+  "settingsScrolling": "Scrolling",
+  "settingsSpeed": "Speed",
+  "settingsNaturalScroll": "Natural scrolling",
+  "settingsNaturalScrollHint": "Content follows your fingers",
+  "settingsPadOrientation": "Pad orientation",
+  "settingsPadOrientationHint": "The screen always stays portrait; when you hold the phone sideways, the cursor and scrolling rotate to match. You can also change this with the rotate button on the main screen.",
+  "settingsDevice": "Device",
+  "settingsDeviceName": "Device name",
+  "settingsDeviceNameHint": "Shown in the Mac menu; sent on the next connection.",
+  "settingsGestures": "Gestures",
+  "gestureOneFingerSlide": "Slide with one finger",
+  "gestureOneFingerSlideHint": "Moves the cursor",
+  "gestureOneFingerTap": "Tap with one finger",
+  "gestureOneFingerTapHint": "Left click · tap twice: double-click",
+  "gestureTwoFingerTap": "Tap with two fingers",
+  "gestureTwoFingerTapHint": "Right click",
+  "gestureTwoFingerSlide": "Slide with two fingers",
+  "gestureTwoFingerSlideHint": "Scrolls the page",
+  "gestureDrag": "Tap, then tap again and slide",
+  "gestureDragHint": "Drag and drop · lift your finger to drop",
+  "gestureThreeUp": "Three fingers up",
+  "gestureThreeDown": "Three fingers down",
+  "gestureThreeDownHint": "App windows",
+  "gestureThreeSideways": "Three fingers left / right",
+  "gestureThreeSidewaysHint": "Switch between desktops and full-screen apps"
+}

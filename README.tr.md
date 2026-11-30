@@ -4,6 +4,8 @@
 
 iPhone'u Mac için kablosuz trackpad olarak kullanın.
 
+> Türkçe ve İngilizce kullanılabilir (cihaz diline göre).
+
 ```
 padlink/
   mobile/   Flutter uygulaması (iOS)

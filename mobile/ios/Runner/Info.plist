@@ -14,6 +14,11 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>tr</string>
+	</array>
 	<key>CFBundleName</key>
 	<string>padlink</string>
 	<key>CFBundlePackageType</key>
@@ -33,7 +38,7 @@
 		<string>_padlink._udp</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>PadLink, Mac bilgisayarınızı yerel ağda bulmak ve ona trackpad komutları göndermek için yerel ağ erişimine ihtiyaç duyar.</string>
+	<string>PadLink uses the local network to find your Mac and send it trackpad commands.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

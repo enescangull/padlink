@@ -1,0 +1,16 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSLocalNetworkUsageDescription": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PadLink, iPhone'unuzun bu Mac'i bulup trackpad olarak bağlanabilmesi için yerel ağı kullanır."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

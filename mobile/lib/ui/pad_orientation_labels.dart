@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../gestures/trackpad_gestures.dart';
+import '../l10n/app_localizations.dart';
 
-String padOrientationLabel(PadOrientation o) => switch (o) {
-      PadOrientation.portrait => 'Dikey',
-      PadOrientation.landscapePortRight => 'Yatay · şarj girişi sağda',
-      PadOrientation.landscapePortLeft => 'Yatay · şarj girişi solda',
+String padOrientationLabel(AppLocalizations l, PadOrientation o) => switch (o) {
+      PadOrientation.portrait => l.orientationPortrait,
+      PadOrientation.landscapePortRight => l.orientationPortRight,
+      PadOrientation.landscapePortLeft => l.orientationPortLeft,
     };
 
 IconData padOrientationIcon(PadOrientation o) => switch (o) {

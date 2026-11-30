@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../gestures/trackpad_gestures.dart';
+import '../l10n/app_localizations.dart';
 import '../services/settings_service.dart';
 import 'pad_orientation_labels.dart';
 
@@ -25,16 +26,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final s = widget.settings;
+    final l = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Ayarlar')),
+      appBar: AppBar(title: Text(l.settings)),
       body: ListenableBuilder(
         listenable: s,
         builder: (context, _) => ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           children: [
-            _Group(title: 'İmleç', children: [
+            _Group(title: l.settingsCursor, children: [
               _SliderRow(
-                label: 'Hassasiyet',
+                label: l.settingsSensitivity,
                 value: s.sensitivity,
                 min: 0.5,
                 max: 4,
@@ -42,9 +44,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 onChanged: (v) => s.sensitivity = v,
               ),
             ]),
-            _Group(title: 'Kaydırma', children: [
+            _Group(title: l.settingsScrolling, children: [
               _SliderRow(
-                label: 'Hız',
+                label: l.settingsSpeed,
                 value: s.scrollSpeed,
                 min: 0.25,
                 max: 4,
@@ -53,13 +55,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               const Divider(height: 1, indent: 16),
               SwitchListTile(
-                title: const Text('Doğal kaydırma'),
-                subtitle: const Text('İçerik parmaklarınızı takip eder'),
+                title: Text(l.settingsNaturalScroll),
+                subtitle: Text(l.settingsNaturalScrollHint),
                 value: s.naturalScroll,
                 onChanged: (v) => s.naturalScroll = v,
               ),
             ]),
-            _Group(title: 'Pad yönü', children: [
+            _Group(title: l.settingsPadOrientation, children: [
               RadioGroup<PadOrientation>(
                 groupValue: s.padOrientation,
                 onChanged: (v) => s.padOrientation = v!,
@@ -68,46 +70,43 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     RadioListTile<PadOrientation>(
                       value: o,
                       secondary: Icon(padOrientationIcon(o)),
-                      title: Text(padOrientationLabel(o)),
+                      title: Text(padOrientationLabel(l, o)),
                     ),
                 ]),
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
                 child: Text(
-                  'Ekran hep dikey kalır; yan tuttuğunuzda imleç ve kaydırma size göre döner. '
-                  'Ana ekrandaki döndürme düğmesiyle de değiştirebilirsiniz.',
+                  l.settingsPadOrientationHint,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: Theme.of(context).colorScheme.onSurfaceVariant),
                 ),
               ),
             ]),
-            _Group(title: 'Cihaz', children: [
+            _Group(title: l.settingsDevice, children: [
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: TextField(
                   controller: _name,
                   textInputAction: TextInputAction.done,
-                  decoration: const InputDecoration(
-                    labelText: 'Cihaz adı',
-                    helperText: 'Mac menüsünde görünür; bir sonraki bağlantıda gönderilir.',
+                  decoration: InputDecoration(
+                    labelText: l.settingsDeviceName,
+                    helperText: l.settingsDeviceNameHint,
                     helperMaxLines: 2,
                   ),
                   onChanged: (v) => s.deviceName = v.trim().isEmpty ? 'iPhone' : v.trim(),
                 ),
               ),
             ]),
-            const _Group(title: 'Hareketler', children: [
-              _GestureRow(Icons.swipe_rounded, 'Bir parmakla kaydır', 'İmleci hareket ettirir'),
-              _GestureRow(Icons.touch_app_rounded, 'Bir parmakla dokun', 'Sol tık · art arda iki kez: çift tık'),
-              _GestureRow(Icons.back_hand_rounded, 'İki parmakla dokun', 'Sağ tık'),
-              _GestureRow(Icons.unfold_more_rounded, 'İki parmakla kaydır', 'Sayfayı kaydırır'),
-              _GestureRow(Icons.pan_tool_alt_rounded, 'Dokun, hemen tekrar dokunup kaydır',
-                  'Sürükle-bırak · parmağı kaldırınca bırakır'),
-              _GestureRow(Icons.north_rounded, 'Üç parmakla yukarı', 'Mission Control'),
-              _GestureRow(Icons.south_rounded, 'Üç parmakla aşağı', 'Uygulamanın pencereleri'),
-              _GestureRow(Icons.swap_horiz_rounded, 'Üç parmakla sola / sağa',
-                  'Masaüstleri ve tam ekran uygulamalar arasında geçiş'),
+            _Group(title: l.settingsGestures, children: [
+              _GestureRow(Icons.swipe_rounded, l.gestureOneFingerSlide, l.gestureOneFingerSlideHint),
+              _GestureRow(Icons.touch_app_rounded, l.gestureOneFingerTap, l.gestureOneFingerTapHint),
+              _GestureRow(Icons.back_hand_rounded, l.gestureTwoFingerTap, l.gestureTwoFingerTapHint),
+              _GestureRow(Icons.unfold_more_rounded, l.gestureTwoFingerSlide, l.gestureTwoFingerSlideHint),
+              _GestureRow(Icons.pan_tool_alt_rounded, l.gestureDrag, l.gestureDragHint),
+              _GestureRow(Icons.north_rounded, l.gestureThreeUp, 'Mission Control'),
+              _GestureRow(Icons.south_rounded, l.gestureThreeDown, l.gestureThreeDownHint),
+              _GestureRow(Icons.swap_horiz_rounded, l.gestureThreeSideways, l.gestureThreeSidewaysHint),
             ]),
           ],
         ),

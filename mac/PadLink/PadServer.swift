@@ -78,7 +78,7 @@ final class PadServer: @unchecked Sendable {
                 log.error("listener failed: \(error.localizedDescription, privacy: .public)")
                 listener?.cancel()
                 self.listener = nil
-                self.publish(.failed("Port \(Self.port) kullanımda"))
+                self.publish(.failed(String(localized: "Port \(Int(Self.port.rawValue)) in use")))
                 self.queue.asyncAfter(deadline: .now() + 3) { self.openListener() }
             }
             listener.newConnectionHandler = { [weak self] connection in

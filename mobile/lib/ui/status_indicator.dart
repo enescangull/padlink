@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/connection_service.dart';
+import '../l10n/app_localizations.dart';
 import 'theme.dart';
 
 /// Üst bardaki bağlantı durumu rozeti. Dokununca bağlantı sayfasını açar.
@@ -16,16 +17,17 @@ class StatusIndicator extends StatelessWidget {
     return ListenableBuilder(
       listenable: connection,
       builder: (context, _) {
+        final l = AppLocalizations.of(context);
         final (color, label) = switch (connection.status) {
-          LinkStatus.connected => (StatusColors.ok, connection.macName ?? 'Bağlı'),
-          LinkStatus.connecting => (StatusColors.pending, 'Bağlanıyor…'),
-          LinkStatus.searching => (StatusColors.pending, 'Mac seçilmedi'),
-          LinkStatus.lost => (StatusColors.error, 'Bağlantı koptu'),
-          LinkStatus.wrongPin => (StatusColors.error, 'PIN yanlış'),
+          LinkStatus.connected => (StatusColors.ok, connection.macName ?? l.connected),
+          LinkStatus.connecting => (StatusColors.pending, l.connecting),
+          LinkStatus.searching => (StatusColors.pending, l.noMacSelected),
+          LinkStatus.lost => (StatusColors.error, l.connectionLost),
+          LinkStatus.wrongPin => (StatusColors.error, l.wrongPin),
         };
         return Semantics(
           button: true,
-          label: 'Bağlantı: $label. Bağlantı ayarlarını açar.',
+          label: l.statusSemantics(label),
           excludeSemantics: true,
           child: Material(
             color: scheme.surfaceContainerHigh,

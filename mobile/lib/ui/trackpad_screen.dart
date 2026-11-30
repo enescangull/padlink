@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../gestures/trackpad_gestures.dart';
+import '../l10n/app_localizations.dart';
 import '../services/connection_service.dart';
 import '../services/discovery_service.dart';
 import '../services/settings_service.dart';
@@ -89,7 +90,8 @@ class _TrackpadScreenState extends State<TrackpadScreen> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(
-        content: Text('Pad yönü: ${padOrientationLabel(next)}'),
+        content: Text(AppLocalizations.of(context)
+            .padOrientationValue(padOrientationLabel(AppLocalizations.of(context), next))),
         behavior: SnackBarBehavior.floating,
         duration: const Duration(milliseconds: 1500),
       ));
@@ -132,6 +134,7 @@ class _TrackpadScreenState extends State<TrackpadScreen> {
   @override
   Widget build(BuildContext context) {
     final iconColor = Theme.of(context).colorScheme.onSurfaceVariant;
+    final l = AppLocalizations.of(context);
     return Scaffold(
       body: SafeArea(
         child: Column(children: [
@@ -150,7 +153,7 @@ class _TrackpadScreenState extends State<TrackpadScreen> {
                 builder: (context, _) {
                   final o = widget.settings.padOrientation;
                   return IconButton(
-                    tooltip: 'Pad yönü: ${padOrientationLabel(o)}',
+                    tooltip: l.padOrientationValue(padOrientationLabel(l, o)),
                     icon: Icon(padOrientationIcon(o),
                         color: o == PadOrientation.portrait ? iconColor : Theme.of(context).colorScheme.primary),
                     onPressed: _cycleOrientation,
@@ -158,12 +161,12 @@ class _TrackpadScreenState extends State<TrackpadScreen> {
                 },
               ),
               IconButton(
-                tooltip: 'Klavye',
+                tooltip: l.keyboard,
                 icon: Icon(Icons.keyboard_outlined, color: iconColor),
                 onPressed: _keyboardFocus.requestFocus,
               ),
               IconButton(
-                tooltip: 'Ayarlar',
+                tooltip: l.settings,
                 icon: Icon(Icons.settings_outlined, color: iconColor),
                 onPressed: () => Navigator.of(context).push(MaterialPageRoute(
                     builder: (_) => SettingsScreen(settings: widget.settings))),

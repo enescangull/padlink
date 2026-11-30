@@ -24,31 +24,31 @@ private struct MenuContent: View {
     let state: AppState
 
     var body: some View {
-        Text("Durum: \(statusText)")
+        Text("Status: \(statusText)")
         Text("PIN: \(state.pin)")
-        Text("Cihaz: \(state.deviceName ?? "—")")
+        Text("Device: \(state.deviceName ?? "—")")
         Divider()
         if state.accessibilityTrusted {
-            Text("Erişilebilirlik izni: verildi ✓")
+            Text("Accessibility permission: granted ✓")
         } else {
-            Button("Erişilebilirlik iznini aç…") { state.openAccessibilitySettings() }
+            Button("Open Accessibility settings…") { state.openAccessibilitySettings() }
         }
-        Button("Yeni PIN oluştur") { state.regeneratePin() }
-        Toggle("Girişte başlat", isOn: Binding(
+        Button("Generate new PIN") { state.regeneratePin() }
+        Toggle("Launch at login", isOn: Binding(
             get: { state.launchAtLogin },
             set: { state.setLaunchAtLogin($0) }
         ))
         Divider()
-        Button("Çıkış") { NSApplication.shared.terminate(nil) }
+        Button("Quit") { NSApplication.shared.terminate(nil) }
             .keyboardShortcut("q")
     }
 
     private var statusText: String {
         switch state.status {
-        case .waiting: "Bağlantı bekleniyor"
-        case .connected: "Bağlı"
-        case .lost: "Bağlantı koptu"
-        case .failed(let reason): "Hata – \(reason)"
+        case .waiting: String(localized: "Waiting for connection")
+        case .connected: String(localized: "Connected")
+        case .lost: String(localized: "Connection lost")
+        case .failed(let reason): String(localized: "Error – \(reason)")
         }
     }
 }

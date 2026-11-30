@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../l10n/app_localizations.dart';
 import '../services/connection_service.dart';
 
 /// Görünmez bir TextField ile sistem klavyesini açar ve her değişikliği Mac'e iletir.
@@ -118,7 +119,7 @@ class KeyboardToolbar extends StatelessWidget {
           key('Esc', 'esc'),
           const Spacer(),
           IconButton(
-            tooltip: 'Klavyeyi kapat',
+            tooltip: AppLocalizations.of(context).hideKeyboard,
             icon: Icon(Icons.keyboard_hide_outlined, color: scheme.onSurfaceVariant),
             onPressed: onClose,
           ),

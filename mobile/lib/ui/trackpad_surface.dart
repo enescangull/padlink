@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../gestures/trackpad_gestures.dart';
+import '../l10n/app_localizations.dart';
 import '../services/connection_service.dart';
 
 /// Dokunmatik yüzey: ham pointer olaylarını [TrackpadGestures]'a aktarır ve
@@ -109,13 +110,14 @@ class _TrackpadSurfaceState extends State<TrackpadSurface> {
   Widget _overlay(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
+    final l = AppLocalizations.of(context);
 
     final message = switch (widget.connection.status) {
       LinkStatus.connected => null,
-      LinkStatus.connecting => ('Bağlanıyor…', 'Mac\'in yanıtı bekleniyor.'),
-      LinkStatus.lost => ('Bağlantı koptu', 'Aynı Wi‑Fi\'de olduğunuzdan ve Mac uygulamasının açık olduğundan emin olun. Yeniden deneniyor…'),
-      LinkStatus.wrongPin => ('PIN yanlış', 'Mac menü çubuğundaki güncel PIN\'i girin.'),
-      LinkStatus.searching => ('Bir Mac\'e bağlanın', 'Mac\'te PadLink\'i açın, sonra buradan seçin.'),
+      LinkStatus.connecting => (l.connecting, l.waitingForMac),
+      LinkStatus.lost => (l.connectionLost, l.connectionLostHint),
+      LinkStatus.wrongPin => (l.wrongPin, l.wrongPinHint),
+      LinkStatus.searching => (l.connectToMac, l.connectToMacHint),
     };
 
     if (message == null) {
@@ -128,7 +130,7 @@ class _TrackpadSurfaceState extends State<TrackpadSurface> {
             child: Padding(
               padding: const EdgeInsets.all(20),
               child: Text(
-                'Dokun: tık  ·  İki parmak: kaydır, sağ tık',
+                l.usageHint,
                 textAlign: TextAlign.center,
                 style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
               ),
@@ -162,9 +164,9 @@ class _TrackpadSurfaceState extends State<TrackpadSurface> {
               onPressed: widget.onConnect,
               style: FilledButton.styleFrom(minimumSize: const Size(160, 48)),
               child: Text(switch (widget.connection.status) {
-                LinkStatus.searching => 'Mac seç',
-                LinkStatus.wrongPin => 'PIN\'i gir',
-                _ => 'Bağlantı ayarları',
+                LinkStatus.searching => l.pickMac,
+                LinkStatus.wrongPin => l.enterPin,
+                _ => l.connectionSettings,
               }),
             ),
           ],
