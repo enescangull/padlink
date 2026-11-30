@@ -1,5 +1,7 @@
 # PadLink Privacy Policy
 
+**English** · [Türkçe](PRIVACY.tr.md)
+
 _Last updated: November 30, 2026_
 
 PadLink does not collect, store, or share any personal data.
