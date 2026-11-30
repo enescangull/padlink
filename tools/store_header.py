@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""App Store ürün sayfası başlığı (header): 3840×1646 (21:9), alfa kanalı yok.
+"""App Store ürün sayfası başlığı (header) ve arama sonucu görseli. Alfa kanalı yok.
 
 Çalıştırma (padlink/ klasöründen):
-    python3 tools/store_header.py <2-landscape.png> <en|tr> <çıktı.png>
+    python3 tools/store_header.py <2-landscape.png> <en|tr> <header|search> <çıktı.png>
 
-Ekran görüntüsü, tools/store_screenshots.sh'in 2-landscape.png'sidir (gerçek arayüz,\nyan tutuş; yön oku görünür).
-Apple piksel cinsinden güvenli alan yayınlamıyor ve başlık cihaza göre kenarlardan
-kırpılabiliyor; bu yüzden tüm içerik ortadaki ~%50'lik bölgede tutulur.
+    header: 3840×1646 (21:9), ürün sayfasının üstü
+    search: 3840×2560 (3:2), arama sonuçları
+
+Ekran görüntüsü, tools/store_screenshots.sh'in 2-landscape.png'sidir (gerçek arayüz,
+yan tutuş; yön oku görünür). Üstte ortalı başlık, altında yan yatık telefon.
 """
 import sys
 
@@ -14,20 +16,25 @@ from PIL import Image, ImageDraw, ImageFilter
 
 from store_frames import ACCENT, BG_BOTTOM, BG_TOP, LAVENDER, WHITE, font
 
-W, H = 3840, 1646
-
 COPY = {
-    "en": ("Your iPhone,\nyour Mac's trackpad.", "Free · Open source · No account"),
-    "tr": ("iPhone'unuz,\nMac'inizin trackpad'i.", "Ücretsiz · Açık kaynak · Hesap yok"),
+    "en": ("Your iPhone, your Mac's trackpad.", "Free · Open source · No account"),
+    "tr": ("iPhone'unuz, Mac'inizin trackpad'i.", "Ücretsiz · Açık kaynak · Hesap yok"),
+}
+
+# size, başlık/alt başlık punto, telefonun uzun kenarı
+LAYOUTS = {
+    "header": ((3840, 1646), 104, 52, 2400),
+    "search": ((3840, 2560), 168, 84, 3000),
 }
 
 
-def background() -> Image.Image:
-    img = Image.new("RGB", (W, H))
+def background(size: tuple[int, int]) -> Image.Image:
+    w, h = size
+    img = Image.new("RGB", size)
     d = ImageDraw.Draw(img)
-    for x in range(W):
-        t = x / (W - 1)
-        d.line([(x, 0), (x, H)], fill=tuple(round(b + (a - b) * (1 - abs(t - 0.5) * 2)) for a, b in zip(BG_TOP, BG_BOTTOM)))
+    for x in range(w):
+        t = 1 - abs(x / (w - 1) - 0.5) * 2  # ortada açık, kenarlarda koyu
+        d.line([(x, 0), (x, h)], fill=tuple(round(b + (a - b) * t) for a, b in zip(BG_TOP, BG_BOTTOM)))
     return img.convert("RGBA")
 
 
@@ -51,41 +58,48 @@ def phone(shot: Image.Image, height: int) -> Image.Image:
     return card
 
 
-def main() -> None:
-    if len(sys.argv) != 4:
-        sys.exit(__doc__)
-    shot, lang, out = Image.open(sys.argv[1]), sys.argv[2], sys.argv[3]
+def render(shot: Image.Image, lang: str, kind: str) -> Image.Image:
+    (w, h), title_pt, tag_pt, phone_long = LAYOUTS[kind]
     title, tagline = COPY[lang]
-
-    img = background()
+    img = background((w, h))
     d = ImageDraw.Draw(img)
-    title = title.replace("\n", " ")
-    title_f, tag_f = font(104, "Bold"), font(52, "Medium")
-
-    # Üstte ortalı başlık; altta yan yatık telefon alanın büyük kısmını kaplar ve alt
-    # kenardan taşar. iPhone'da başlığın ~ortadaki 2/3'ü görünür; üst ortaya Dynamic
-    # Island, sol/sağ kenarlara geri/paylaş düğmeleri biner: metin onların arasında kalır.
-    ascent, descent = title_f.getmetrics()
-    y = round(H * 0.19)
-    d.text(((W - d.textlength(title, font=title_f)) / 2, y), title, font=title_f, fill=WHITE)
-    y += ascent + descent + 24
-    d.text(((W - d.textlength(tagline, font=tag_f)) / 2, y), tagline, font=tag_f, fill=LAVENDER)
-    text_bottom = y + sum(tag_f.getmetrics())
+    title_f, tag_f = font(title_pt, "Bold"), font(tag_pt, "Medium")
+    title_h = sum(title_f.getmetrics())
+    text_h = title_h + round(tag_pt * 0.45) + sum(tag_f.getmetrics())
 
     # Telefon yan yatık (şarj girişi sağda): arayüz dikey kaldığından ekran görüntüsü
     # telefonla birlikte döner ve yön oku yukarıyı gösterir.
-    card = phone(shot, 2400).rotate(90, expand=True)
-    left, top = (W - card.width) // 2, text_bottom + 90
-    glow(img, [left, top - 200, left + card.width, top + card.height], ACCENT, 60, 260)
+    card = phone(shot, phone_long).rotate(90, expand=True)
+    gap = round(title_pt * 0.85)
 
+    if kind == "header":
+        # iPhone'da başlığın ~ortadaki 2/3'ü görünür; üst ortaya Dynamic Island, sol/sağ
+        # kenarlara geri/paylaş düğmeleri biner. Telefon alt kenardan taşar.
+        y = round(h * 0.19)
+    else:
+        # Arama sonucunda kırpma yok: metin + telefon dikeyde ortalanır.
+        y = (h - (text_h + gap + card.height)) // 2
+
+    d.text(((w - d.textlength(title, font=title_f)) / 2, y), title, font=title_f, fill=WHITE)
+    ty = y + title_h + round(tag_pt * 0.45)
+    d.text(((w - d.textlength(tagline, font=tag_f)) / 2, ty), tagline, font=tag_f, fill=LAVENDER)
+
+    left, top = (w - card.width) // 2, y + text_h + gap
+    glow(img, [left, top - 200, left + card.width, top + card.height], ACCENT, 60, 260)
     shadow = Image.new("RGBA", img.size, (0, 0, 0, 0))
     ImageDraw.Draw(shadow).rounded_rectangle([left, top + 30, left + card.width, top + card.height + 30],
                                              radius=round(min(card.size) * 0.12), fill=(0, 0, 0, 170))
     img.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(50)))
     img.alpha_composite(card, (left, top))
-    print(f"telefon x: {left}–{left + card.width}, y: {top}–{top + card.height} / {W}×{H}")
+    print(f"{kind}: telefon x {left}–{left + card.width}, y {top}–{top + card.height} / {w}×{h}")
+    return img.convert("RGB")
 
-    img.convert("RGB").save(out)
+
+def main() -> None:
+    if len(sys.argv) != 5:
+        sys.exit(__doc__)
+    shot, lang, kind, out = Image.open(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4]
+    render(shot, lang, kind).save(out)
     print(out)
 
 
