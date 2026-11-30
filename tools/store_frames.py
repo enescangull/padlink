@@ -2,7 +2,7 @@
 """App Store görselleri: gerçek ekran görüntüsü + başlık + arka plan.
 
 Çalıştırma (padlink/ klasöründen):
-    python3 tools/store_frames.py <shots dir> <en|tr> <iphone|ipad> <out dir> [arka plan.png]
+    python3 tools/store_frames.py <shots dir> <en|tr> <iphone|iphone63|ipad> <out dir> [arka plan.png]
 
 <shots dir>, tools/store_screenshots.sh çıktısıdır (1-trackpad.png ...). Arka plan
 verilmezse ikon renklerinde bir degrade çizilir. Arka plan görseli yazı ya da
@@ -14,7 +14,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-SIZES = {"iphone": (1320, 2868), "ipad": (2064, 2752)}  # 6.9" iPhone, 13" iPad
+SIZES = {"iphone": (1320, 2868), "iphone63": (1206, 2622), "ipad": (2064, 2752)}  # 6.9" / 6.3" iPhone, 13" iPad
 FONT = "/System/Library/Fonts/SFNS.ttf"
 
 BG_TOP, BG_BOTTOM = (50, 48, 108), (16, 16, 30)  # tools/make_icons.py ile aynı
@@ -105,6 +105,7 @@ def wrap(d: ImageDraw.ImageDraw, text: str, f, max_width: int) -> str:
 
 def compose(shot: Image.Image, background: Image.Image, title: str, subtitle: str, kind: str) -> Image.Image:
     w, h = SIZES[kind]
+    kind = "iphone" if kind.startswith("iphone") else kind  # 6.3" aynı yerleşimi kullanır
     canvas = background.copy()
     d = ImageDraw.Draw(canvas)
 
