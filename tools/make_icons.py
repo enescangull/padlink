@@ -95,6 +95,23 @@ def write_ios(master: Image.Image) -> None:
     print(f"iOS: {len(contents['images'])} boyut -> {iconset.relative_to(ROOT)}")
 
 
+def write_launch(art: Image.Image) -> None:
+    """iOS açılış ekranı: koyu zeminde (LaunchScreen.storyboard) ortalanan,
+    iOS ikonu gibi yuvarlatılmış 120pt'lik karo."""
+    points = 120
+    side = px(points * 3)
+    mask = Image.new("L", (side, side), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, side - 1, side - 1], radius=round(side * 0.2237), fill=255)
+    tile = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    tile.paste(art.resize((side, side), Image.LANCZOS), (0, 0), mask)
+
+    imageset = ROOT / "mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset"
+    for scale, suffix in ((1, ""), (2, "@2x"), (3, "@3x")):
+        size = points * scale
+        tile.resize((size, size), Image.LANCZOS).save(imageset / f"LaunchImage{suffix}.png")
+    print(f"Açılış: {points}pt -> {imageset.relative_to(ROOT)}")
+
+
 def write_macos(art: Image.Image) -> None:
     """macOS ikonları maskelenmez: Apple ızgarasına göre 824'lük yuvarlatılmış
     kare, 1024'lük şeffaf tuvalde, altında yumuşak gölgeyle."""
@@ -134,4 +151,5 @@ if __name__ == "__main__":
     master = art.resize((1024, 1024), Image.LANCZOS)
     master.convert("RGB").save(ROOT / "tools/icon-1024.png")
     write_ios(master)
+    write_launch(art)
     write_macos(art)
