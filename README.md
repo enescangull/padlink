@@ -14,7 +14,9 @@ padlink/
 
 ## Download
 
-With Homebrew:
+**iPhone:** install via TestFlight — **[https://testflight.apple.com/join/acxFysvQ](https://testflight.apple.com/join/acxFysvQ)** (needs the free [TestFlight](https://apps.apple.com/app/testflight/id899247664) app).
+
+**Mac:** with Homebrew:
 
 ```sh
 brew tap enescangull/tap
@@ -22,7 +24,7 @@ brew trust enescangull/tap
 brew install --cask padlink
 ```
 
-Or manually: **[Latest release](https://github.com/enescangull/padlink/releases/latest)** → `PadLink-macOS.zip` (universal, macOS 26+). Signed and notarized — unzip, move to `/Applications`, open. The iPhone app has to be built from source (see below).
+Or manually: **[Latest release](https://github.com/enescangull/padlink/releases/latest)** → `PadLink-macOS.zip` (universal, macOS 26+). Signed and notarized — unzip, move to `/Applications`, open.
 
 ## Requirements
 
@@ -51,6 +53,8 @@ Don't edit `.xcodeproj` by hand — make changes in `project.yml` and run `xcode
 Signing defaults to "Sign to Run Locally" (ad-hoc). App Sandbox is off (required to post CGEvents).
 
 ## 2. iPhone app
+
+Easiest: install from [TestFlight](https://testflight.apple.com/join/acxFysvQ). To build from source instead:
 
 ```sh
 cd mobile

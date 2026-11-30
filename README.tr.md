@@ -14,7 +14,9 @@ padlink/
 
 ## İndir
 
-Homebrew ile:
+**iPhone:** TestFlight ile kurun — **[https://testflight.apple.com/join/acxFysvQ](https://testflight.apple.com/join/acxFysvQ)** (ücretsiz [TestFlight](https://apps.apple.com/app/testflight/id899247664) uygulaması gerekir).
+
+**Mac:** Homebrew ile:
 
 ```sh
 brew tap enescangull/tap
@@ -22,7 +24,7 @@ brew trust enescangull/tap
 brew install --cask padlink
 ```
 
-Ya da elle: **[Son sürüm](https://github.com/enescangull/padlink/releases/latest)** → `PadLink-macOS.zip` (universal, macOS 26+). İmzalı ve notarize edilmiştir — zip'i açıp `/Applications`'a taşıyın ve çalıştırın. iPhone uygulaması kaynaktan derlenmelidir (aşağıya bakın).
+Ya da elle: **[Son sürüm](https://github.com/enescangull/padlink/releases/latest)** → `PadLink-macOS.zip` (universal, macOS 26+). İmzalı ve notarize edilmiştir — zip'i açıp `/Applications`'a taşıyın ve çalıştırın.
 
 ## Gereksinimler
 
@@ -51,6 +53,8 @@ Uygulama Dock'ta görünmez; menü çubuğunda el simgesi çıkar. Menüde **PIN
 İmzalama "Sign to Run Locally" (ad-hoc), App Sandbox kapalı (CGEvent göndermek için gerekli).
 
 ## 2. iPhone uygulaması
+
+En kolayı: [TestFlight](https://testflight.apple.com/join/acxFysvQ) ile kurun. Kaynaktan derlemek için:
 
 ```sh
 cd mobile
